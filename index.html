@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meri Madam ji 😖🌸</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Caveat & Dancing Script for warm handwritten vibes, Lora for delicate serif, Inter for UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* Warm, cozy twilight evening gradient backdrop */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 50% 45%, #3d1c30 0%, #26101e 55%, #140810 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #faeef1;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 1.1s ease;
+        }
+
+        /* Deep Midnight Black Backdrop for the Finale */
+        body.finale-dark-bg {
+            background: radial-gradient(circle at 50% 45%, #170812 0%, #090307 58%, #000000 100%);
+        }
+
+        .font-handwriting {
+            font-family: 'Caveat', cursive;
+        }
+
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .font-serif-delicate {
+            font-family: 'Lora', serif;
+        }
+
+        /* Ambient warm glow behind the center */
+        @keyframes centerAmbientPulse {
+            0%, 100% {
+                opacity: 0.45;
+                transform: translate(-50%, -50%) scale(0.95);
+            }
+            50% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(1.06);
+            }
+        }
+
+        .ambient-glow {
+            background: radial-gradient(circle, rgba(255, 192, 166, 0.26) 0%, rgba(235, 108, 138, 0.14) 48%, rgba(20, 8, 16, 0) 75%);
+            animation: centerAmbientPulse 6s ease-in-out infinite;
+        }
+
+        /* Cozy Lined & Textured Stationery Paper Card */
+        .note-paper-card {
+            background-color: #fffcf8;
+            background-image:
+                radial-gradient(rgba(224, 188, 180, 0.28) 0.7px, transparent 0.7px);
+            background-size: 18px 18px;
+            box-shadow:
+                0 28px 65px -12px rgba(0, 0, 0, 0.6),
+                0 0 45px rgba(245, 148, 170, 0.22),
+                inset 0 0 38px rgba(252, 232, 224, 0.7);
+            color: #3d2623;
+        }
+
+        .lined-writing-space {
+            background-color: transparent;
+            background-image: linear-gradient(to bottom, transparent 33px, rgba(217, 176, 168, 0.34) 34px);
+            background-size: 100% 34px;
+            line-height: 34px;
+        }
+
+        /* =========================================================
+           STAGE 4: FLOATING CENTER PROMPT & BUTTON
+           ========================================================= */
+        @keyframes promptReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(24px) scale(0.9);
+            }
+            70% {
+                opacity: 1;
+                transform: translateY(-4px) scale(1.03);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes gentleFloatBob {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-9px);
+            }
+        }
+
+        @keyframes pillHaloGlow {
+            0%, 100% {
+                box-shadow: 0 12px 32px rgba(235, 105, 134, 0.45), 0 0 0 0 rgba(247, 152, 174, 0.55);
+            }
+            50% {
+                box-shadow: 0 18px 42px rgba(235, 105, 134, 0.68), 0 0 0 12px rgba(247, 152, 174, 0);
+            }
+        }
+
+        .center-prompt-revealed {
+            animation: promptReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .floating-bob-wrapper {
+            animation: gentleFloatBob 3.2s ease-in-out infinite;
+        }
+
+        .floating-pill-btn {
+            animation: pillHaloGlow 2.8s ease-in-out infinite;
+        }
+
+        /* Note Card Entrance */
+        .note-reveal-transition {
+            opacity: 0;
+            transform: translateY(26px) scale(0.95);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .note-reveal-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Interactive Tap Floating Hearts & Tulip Petals */
+        @keyframes floatSparkleUp {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.55) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx)), calc(-50% - 105px)) scale(1.28) rotate(var(--rot));
+            }
+        }
+
+        .tap-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: floatSparkleUp 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Rising Hearts Finale Animation */
+        @keyframes finaleHeartRise {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.5) rotate(var(--rotStart));
+            }
+            15% {
+                opacity: 0.95;
+            }
+            85% {
+                opacity: 0.85;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-105vh) translateX(var(--driftX)) scale(1.25) rotate(var(--rotEnd));
+            }
+        }
+
+        .finale-heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 45;
+            animation: finaleHeartRise var(--dur) ease-in-out forwards;
+        }
+
+        /* Dramatic Pop-In Animation for "i love youu tanu" on Midnight Black */
+        @keyframes finaleTextPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.65) translateY(22px);
+            }
+            65% {
+                opacity: 1;
+                transform: scale(1.06) translateY(-4px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .finale-pop-title {
+            animation: finaleTextPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            text-shadow: 0 0 28px rgba(255, 105, 145, 0.75), 0 0 60px rgba(235, 64, 104, 0.45);
+        }
+
+        .finale-pop-sub {
+            opacity: 0;
+            animation: finaleTextPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+            text-shadow: 0 0 18px rgba(255, 195, 212, 0.45);
+        }
+
+        /* Custom subtle scrollbar inside note textarea */
+        textarea::-webkit-scrollbar {
+            width: 5px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: rgba(235, 205, 198, 0.25);
+            border-radius: 999px;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: rgba(212, 118, 136, 0.5);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen px-4 py-6 overflow-x-hidden">
+
+    <!-- Warm Ambient Glow -->
+    <div class="fixed top-1/2 left-1/2 w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] rounded-full ambient-glow pointer-events-none z-0"></div>
+
+    <!-- Full-Screen Multi-Stage Mixed Flower Garden Canvas (Tulips, Roses, Daisies, Peonies) -->
+    <canvas id="flowerGardenCanvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+    <!-- Rising Hearts Finale Container -->
+    <div id="finaleHeartsLayer" class="fixed inset-0 pointer-events-none z-40 overflow-hidden"></div>
+
+    <!-- Non-blocking Toast Message -->
+    <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-xs sm:max-w-md w-max px-5 py-2.5 rounded-2xl bg-[#fffaf6] text-[#3d2623] text-xs sm:text-sm font-medium shadow-2xl border border-[#f2d2ca] opacity-0 pointer-events-none transition-all duration-300 transform translate-y-4 flex items-center gap-2">
+        <span id="toastIcon" class="text-base">🌸</span>
+        <span id="toastMessage">Link copied!</span>
+    </div>
+
+    <!-- Main Center Stage (Flowers stay visible framing left, right & bottom!) -->
+    <main class="relative z-20 flex flex-col items-center justify-center w-full max-w-md sm:max-w-lg mx-auto my-auto">
+
+        <!-- =========================================================
+             STAGE 1: MERI MADAM JI + THERE IS SOMETHING FOR YOU + FLOATING BUTTON
+             Appears ONLY after the mixed flower garden blooms (5.2s+)
+             ========================================================= -->
+        <div id="centerPromptStage" class="opacity-0 pointer-events-none flex flex-col items-center justify-center text-center px-4">
+            <div class="floating-bob-wrapper flex flex-col items-center">
+                <!-- Meri Madam ji 😖 -->
+                <h1 class="mb-2 text-3xl sm:text-4xl font-script font-bold text-[#ffd6e0] tracking-wide drop-shadow-[0_3px_12px_rgba(0,0,0,0.55)]">
+                    Meri Madam ji 😖
+                </h1>
+
+                <!-- Little small words above the floating click button -->
+                <p class="mb-4 text-xs sm:text-sm font-serif-delicate italic tracking-wide text-[#fadce4]/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]">
+                    there is something for you
+                </p>
+
+                <!-- Glowing Floating Pill Click Button -->
+                <button id="openNoteBtn" class="floating-pill-btn group relative inline-flex items-center gap-2.5 px-8 py-3.5 text-base sm:text-lg font-medium text-white bg-gradient-to-r from-[#eb6e87] via-[#de5470] to-[#c73e5b] rounded-full border border-white/30 hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+                    <span>Click Here</span>
+                    <span class="text-xl transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12">🌸</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             STAGE 2: BLANK LINED NOTE PAGE + NEXT BUTTON AT BOTTOM
+             ========================================================= -->
+        <section id="noteCardStage" class="hidden w-full note-reveal-transition">
+            <div class="relative w-full p-6 sm:p-8 rounded-3xl note-paper-card border border-[#edd0c7]">
+                
+                <!-- Top Cute Flower Emblem -->
+                <div class="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-br from-[#eb6e87] to-[#bd3b56] text-white shadow-lg border-2 border-[#fffaf5]">
+                    <span class="text-base">🌸</span>
+                </div>
+
+                <!-- Discreet Edit / Share controls only when writing or sharing -->
+                <div class="flex items-center justify-between min-h-[24px] mb-1">
+                    <button id="copyShareLinkBtn" class="inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-medium text-[#8f4954] bg-[#fae8ec] hover:bg-[#f5d5dc] rounded-full transition-colors cursor-pointer" title="Copy Shareable Link">
+                        <span>🔗 Copy Link</span>
+                    </button>
+
+                    <button id="cornerModeBtn" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-medium text-[#8f4954] bg-[#fae8ec] hover:bg-[#f5d5dc] rounded-full transition-colors cursor-pointer">
+                        <span id="cornerModeIcon">✍️</span>
+                        <span id="cornerModeText">Write Own</span>
+                    </button>
+                </div>
+
+                <!-- CLEAN BLANK LINED NOTE SPACE (Nothing pre-written) -->
+                <div class="my-2">
+                    <!-- Author Write Mode: Clean open lined paper textarea (initially blank) -->
+                    <textarea id="noteTextarea" rows="7" maxlength="1500" class="w-full px-2 py-0.5 text-2xl sm:text-[26px] font-handwriting lined-writing-space border-0 focus:outline-none text-[#3d2623] placeholder-[#c4a6a0] resize-none" placeholder="write your note here..."></textarea>
+
+                    <!-- Read Mode: Displays sender's exact handwritten note cleanly -->
+                    <div id="noteReadDisplay" class="hidden w-full min-h-[210px] px-2 py-0.5 text-2xl sm:text-[26px] font-handwriting lined-writing-space text-[#3d2623] whitespace-pre-line select-text"></div>
+                </div>
+
+                <!-- BOTTOM OF NOTE PAGE: NEXT BUTTON -->
+                <div class="pt-4 mt-2 border-t border-[#eed9d2]/80 flex items-center justify-center">
+                    <button id="nextFinaleBtn" class="group inline-flex items-center gap-2 px-7 py-2.5 text-sm sm:text-base font-medium text-white bg-gradient-to-r from-[#eb6e87] via-[#de5470] to-[#c73e5b] rounded-full shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+                        <span>Next</span>
+                        <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             STAGE 3: FINALE REVEAL ON MIDNIGHT BLACK (NO NOTE CARD)
+             "i love youu tanu" + "(happy international letter writing day)" + HEARTS
+             ========================================================= -->
+        <section id="finaleStage" class="hidden w-full text-center px-4 flex flex-col items-center justify-center">
+            <div class="mb-4 text-4xl sm:text-5xl animate-bounce drop-shadow-[0_0_20px_rgba(255,105,145,0.85)]">💗</div>
+
+            <h2 class="finale-pop-title text-4xl sm:text-6xl font-script font-bold text-[#ff85a2] tracking-wide mb-4 select-text">
+                i love youu tanu
+            </h2>
+
+            <p class="finale-pop-sub text-xs sm:text-base font-serif-delicate italic text-[#ffd6e0]/90 tracking-wider select-text">
+                (happy international letter writing day)
+            </p>
+
+            <button id="backToNoteBtn" class="mt-10 text-xs font-medium text-[#d49aa8]/60 hover:text-[#ffd6e0] transition-colors cursor-pointer">
+                ← back to note
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Shareable Cross-Device Link Modal -->
+    <div id="shareModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
+        <div class="relative w-full max-w-sm p-6 rounded-3xl note-paper-card border border-[#edd0c7] text-[#3d2623] shadow-2xl">
+            <button id="closeShareModalBtn" class="absolute top-3.5 right-3.5 w-7 h-7 flex items-center justify-center rounded-full bg-[#f7e4e0] text-[#7d524c] hover:bg-[#efd2cc] text-xs cursor-pointer">
+                ✕
+            </button>
+
+            <div class="flex items-center gap-2 mb-2.5">
+                <span class="text-xl">🌸</span>
+                <h2 class="text-base font-serif-delicate font-semibold text-[#a8364c]">Send to Meri Madam ji</h2>
+            </div>
+
+            <p class="text-xs text-[#5c3f3a] leading-relaxed mb-3.5">
+                Your note is saved inside this link. When Tanu opens it on <strong>any phone or laptop</strong>, the flowers will bloom and reveal your note.
+            </p>
+
+            <div class="p-2.5 mb-3.5 bg-white border border-[#e3c3ba] rounded-xl">
+                <input id="shareUrlInput" type="text" readonly class="w-full text-xs text-[#5c3f3a] bg-transparent focus:outline-none select-all">
+            </div>
+
+            <div class="flex gap-2">
+                <button id="modalCopyBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-gradient-to-r from-[#eb6e87] to-[#c73e5b] rounded-full shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+                    <span>📋 Copy Link</span>
+                </button>
+                <button id="modalNativeShareBtn" class="hidden flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#993b4b] bg-[#fce8ec] hover:bg-[#f8d3db] border border-[#f0bcc7] rounded-full active:scale-95 transition-all cursor-pointer">
+                    <span>📤 Share</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * =========================================================================
+         * 1. STATE & UTF-8 SAFE URL HASH SHARING (#n=...)
+         * =========================================================================
+         */
+        let noteText = "";
+        let isSharedReadOnly = false;
+        let promptRevealTimer = null;
+        let finaleHeartsInterval = null;
+
+        // DOM Elements
+        const centerPromptStage = document.getElementById('centerPromptStage');
+        const openNoteBtn = document.getElementById('openNoteBtn');
+        const noteCardStage = document.getElementById('noteCardStage');
+        const noteTextarea = document.getElementById('noteTextarea');
+        const noteReadDisplay = document.getElementById('noteReadDisplay');
+
+        const cornerModeBtn = document.getElementById('cornerModeBtn');
+        const cornerModeIcon = document.getElementById('cornerModeIcon');
+        const cornerModeText = document.getElementById('cornerModeText');
+        const copyShareLinkBtn = document.getElementById('copyShareLinkBtn');
+
+        const nextFinaleBtn = document.getElementById('nextFinaleBtn');
+        const finaleStage = document.getElementById('finaleStage');
+        const backToNoteBtn = document.getElementById('backToNoteBtn');
+        const finaleHeartsLayer = document.getElementById('finaleHeartsLayer');
+
+        // Modal & Toast
+        const shareModal = document.getElementById('shareModal');
+        const shareUrlInput = document.getElementById('shareUrlInput');
+        const closeShareModalBtn = document.getElementById('closeShareModalBtn');
+        const modalCopyBtn = document.getElementById('modalCopyBtn');
+        const modalNativeShareBtn = document.getElementById('modalNativeShareBtn');
+        const toastBox = document.getElementById('toastBox');
+        const toastMessage = document.getElementById('toastMessage');
+        const toastIcon = document.getElementById('toastIcon');
+
+        let toastTimer = null;
+        function showToast(msg, icon = "🌸") {
+            toastMessage.textContent = msg;
+            toastIcon.textContent = icon;
+            toastBox.classList.remove('opacity-0', 'translate-y-4');
+            toastBox.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastBox.classList.remove('opacity-100', 'translate-y-0');
+                toastBox.classList.add('opacity-0', 'translate-y-4');
+            }, 3200);
+        }
+
+        function encodeNoteHash(text) {
+            try {
+                const payload = JSON.stringify({ m: text });
+                return btoa(encodeURIComponent(payload));
+            } catch (e) {
+                return "";
+            }
+        }
+
+        function decodeNoteHash(hash) {
+            try {
+                const raw = hash.replace(/^#n=/, '');
+                const parsed = JSON.parse(decodeURIComponent(atob(raw)));
+                if (parsed && typeof parsed.m === 'string') {
+                    return parsed.m;
+                }
+            } catch (e) {
+                console.warn("Invalid note hash:", e);
+            }
+            return null;
+        }
+
+        function syncUrlHash() {
+            const trimmed = noteText.trim();
+            const hashStr = trimmed ? `#n=${encodeNoteHash(noteText)}` : '';
+            const baseUrl = window.location.href.split('#')[0];
+            const fullUrl = `${baseUrl}${hashStr}`;
+
+            try {
+                if (window.location.protocol !== 'blob:') {
+                    window.history.replaceState(null, '', hashStr || window.location.pathname + window.location.search);
+                } else {
+                    window.location.hash = hashStr;
+                }
+            } catch (e) {
+                try {
+                    window.location.hash = hashStr;
+                } catch (err) {
+                    // Fallback safely in restricted frames
+                }
+            }
+
+            return fullUrl;
+        }
+
+        function initFromUrl() {
+            const hash = window.location.hash;
+            if (hash && hash.startsWith('#n=')) {
+                const decoded = decodeNoteHash(hash);
+                if (decoded !== null && decoded.trim().length > 0) {
+                    noteText = decoded;
+                    isSharedReadOnly = true;
+                    updateNoteViewMode();
+                    return;
+                }
+            }
+
+            // Fresh blank author mode
+            noteText = "";
+            isSharedReadOnly = false;
+            updateNoteViewMode();
+        }
+
+        function updateNoteViewMode() {
+            noteTextarea.value = noteText;
+            noteReadDisplay.textContent = noteText;
+
+            if (isSharedReadOnly) {
+                // Receiver view: clean read-only handwritten note
+                noteTextarea.classList.add('hidden');
+                noteReadDisplay.classList.remove('hidden');
+                copyShareLinkBtn.classList.add('hidden');
+
+                cornerModeBtn.classList.remove('hidden');
+                cornerModeIcon.textContent = "✍️";
+                cornerModeText.textContent = "Write Own";
+            } else {
+                // Author typing directly inside the clean blank note space
+                noteReadDisplay.classList.add('hidden');
+                noteTextarea.classList.remove('hidden');
+                copyShareLinkBtn.classList.remove('hidden');
+                cornerModeBtn.classList.add('hidden');
+            }
+        }
+
+        function copyToClipboard(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast("Link copied! Ready for Tanu 💌", "🔗");
+            } catch (e) {
+                showToast("Copy the link from the box", "🔗");
+            } finally {
+                document.body.removeChild(temp);
+            }
+        }
+
+        /**
+         * =========================================================================
+         * 2. MIXED BOTANICAL FLOWER GARDEN ENGINE (TULIPS, ROSES, DAISIES & PEONIES)
+         * =========================================================================
+         */
+        const canvas = document.getElementById('flowerGardenCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let flowers = [];
+        let leaves = [];
+        let ambientParticles = [];
+        let bloomSparkles = [];
+        let animationStartTime = performance.now();
+
+        const FLOWER_TYPES = ['rose', 'peony', 'tulip', 'daisy'];
+
+        const FLOWER_PALETTES = [
+            { outer: '#e85d79', mid: '#f58ca1', inner: '#ffd1dc', rim: '#ffe6ec', center: '#f7c96b' }, // Soft Rose Pink
+            { outer: '#d94865', mid: '#ed748c', inner: '#ffb8c6', rim: '#ffd9e1', center: '#ffd166' }, // Deep Romantic Rose
+            { outer: '#f07167', mid: '#f7988f', inner: '#ffd5cf', rim: '#ffe8e5', center: '#f4a261' }, // Warm Coral Blush
+            { outer: '#e67e96', mid: '#f4a7b9', inner: '#ffe0e8', rim: '#fff0f4', center: '#f9c74f' }, // Pastel Blush
+            { outer: '#f2e6ea', mid: '#fff5f8', inner: '#ffffff', rim: '#ffe8ef', center: '#f4b942' }  // Creamy White Blossom
+        ];
+
+        function buildFlowerGarden() {
+            flowers = [];
+            leaves = [];
+
+            const isMobile = width < 640;
+            const sideEdgeLimit = isMobile ? width * 0.28 : width * 0.30;
+            const specs = [];
+
+            // --- LEFT SIDE BIG MIXED FLOWERS ---
+            const leftCount = isMobile ? 5 : 7;
+            for (let i = 0; i < leftCount; i++) {
+                const ratio = i / (leftCount - 1);
+                const baseX = -14 + (i % 2) * 14;
+                const baseY = height * (0.45 + ratio * 0.56);
+                const tipX = width * (0.06 + (i % 3) * 0.05 + ratio * 0.045);
+                const tipY = height * (0.16 + ratio * 0.62);
+
+                specs.push({
+                    type: FLOWER_TYPES[i % FLOWER_TYPES.length],
+                    baseX,
+                    baseY,
+                    tipX: Math.min(tipX, sideEdgeLimit),
+                    tipY,
+                    curveOffset: 28 + (i % 3) * 14,
+                    scale: isMobile ? (1.05 + (i % 3) * 0.14) : (1.35 + (i % 3) * 0.18),
+                    stemDelay: 1.0 + i * 0.22,
+                    bloomDelay: 2.5 + i * 0.24,
+                    swayPhase: i * 0.9,
+                    swayAmp: 0.045 + (i % 2) * 0.015,
+                    palette: FLOWER_PALETTES[i % FLOWER_PALETTES.length]
+                });
+            }
+
+            // --- RIGHT SIDE BIG MIXED FLOWERS ---
+            const rightCount = isMobile ? 5 : 7;
+            for (let i = 0; i < rightCount; i++) {
+                const ratio = i / (rightCount - 1);
+                const baseX = width + 14 - (i % 2) * 14;
+                const baseY = height * (0.44 + ratio * 0.58);
+                const tipX = width - width * (0.06 + ((i + 1) % 3) * 0.05 + ratio * 0.045);
+                const tipY = height * (0.15 + ratio * 0.64);
+
+                specs.push({
+                    type: FLOWER_TYPES[(i + 1) % FLOWER_TYPES.length],
+                    baseX,
+                    baseY,
+                    tipX: Math.max(tipX, width - sideEdgeLimit),
+                    tipY,
+                    curveOffset: -(28 + (i % 3) * 14),
+                    scale: isMobile ? (1.05 + ((i + 1) % 3) * 0.14) : (1.35 + ((i + 1) % 3) * 0.18),
+                    stemDelay: 1.1 + i * 0.22,
+                    bloomDelay: 2.6 + i * 0.24,
+                    swayPhase: i * 1.1 + 1.4,
+                    swayAmp: 0.045 + (i % 2) * 0.015,
+                    palette: FLOWER_PALETTES[(i + 2) % FLOWER_PALETTES.length]
+                });
+            }
+
+            // --- BOTTOM BORDER BIG MIXED FLOWERS ---
+            const bottomCount = isMobile ? 7 : 11;
+            for (let i = 0; i < bottomCount; i++) {
+                const t = i / (bottomCount - 1);
+                const baseX = width * (0.04 + t * 0.92);
+                const baseY = height + 16;
+
+                const distFromCenter = Math.abs(t - 0.5) * 2;
+                const stemHeight = height * (isMobile ? (0.15 + distFromCenter * 0.15) : (0.17 + distFromCenter * 0.19));
+                const lean = (t - 0.5) * (isMobile ? 32 : 54) + Math.sin(i * 2.1) * 16;
+
+                specs.push({
+                    type: FLOWER_TYPES[(i + 2) % FLOWER_TYPES.length],
+                    baseX,
+                    baseY,
+                    tipX: baseX + lean,
+                    tipY: height - stemHeight,
+                    curveOffset: lean * 0.45,
+                    scale: isMobile ? (1.0 + (i % 3) * 0.12) : (1.28 + (i % 3) * 0.16),
+                    stemDelay: 1.25 + (i % 5) * 0.2,
+                    bloomDelay: 2.85 + (i % 5) * 0.22,
+                    swayPhase: i * 0.75 + 2.2,
+                    swayAmp: 0.04 + (i % 2) * 0.012,
+                    palette: FLOWER_PALETTES[(i + 1) % FLOWER_PALETTES.length]
+                });
+            }
+
+            specs.forEach((s, idx) => {
+                flowers.push({
+                    ...s,
+                    sparkleBurstTriggered: false
+                });
+
+                leaves.push({
+                    baseX: s.baseX,
+                    baseY: s.baseY,
+                    tipX: s.baseX + (s.tipX - s.baseX) * 0.55 + (idx % 2 === 0 ? -26 : 26),
+                    tipY: s.baseY - (s.baseY - s.tipY) * 0.52,
+                    bend: idx % 2 === 0 ? -22 : 22,
+                    width: 11 * s.scale,
+                    delay: s.stemDelay + 0.35,
+                    swayPhase: s.swayPhase + 0.4
+                });
+            });
+        }
+
+        function initAmbientParticles() {
+            ambientParticles = [];
+            const count = Math.min(60, Math.floor((width * height) / 15000));
+            for (let i = 0; i < count; i++) {
+                const r = Math.random();
+                const type = r > 0.72 ? 'firefly' : (r > 0.48 ? 'petal' : 'snow');
+                ambientParticles.push({
+                    type,
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: type === 'petal' ? (Math.random() * 4 + 3) : (type === 'firefly' ? (Math.random() * 2.4 + 1.6) : (Math.random() * 2 + 1)),
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: type === 'firefly' ? (Math.random() - 0.5) * 0.4 : (Math.random() * 0.6 + 0.22),
+                    phase: Math.random() * Math.PI * 2,
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.025,
+                    alpha: Math.random() * 0.45 + 0.25
+                });
+            }
+        }
+
+        function spawnBloomSparkles(x, y, palette) {
+            for (let i = 0; i < 8; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 1.6 + 0.5;
+                bloomSparkles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 0.5,
+                    size: Math.random() * 2.5 + 1.5,
+                    isGold: Math.random() > 0.35,
+                    color: palette.inner,
+                    life: 1.0,
+                    decay: 0.012 + Math.random() * 0.008
+                });
+            }
+        }
+
+        function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+        }
+
+        function easeOutBack(t) {
+            const c1 = 1.70158;
+            const c3 = c1 + 1;
+            return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+        }
+
+        function drawLeaf(leaf, elapsed) {
+            const rawProgress = Math.max(0, Math.min(1, (elapsed - leaf.delay) / 1.3));
+            if (rawProgress <= 0) return;
+
+            const grow = easeOutCubic(rawProgress);
+            const sway = Math.sin(elapsed * 1.4 + leaf.swayPhase) * 8 * grow;
+
+            const curTipX = leaf.baseX + (leaf.tipX - leaf.baseX) * grow + sway;
+            const curTipY = leaf.baseY + (leaf.tipY - leaf.baseY) * grow;
+
+            const midX = (leaf.baseX + curTipX) * 0.5 + leaf.bend * grow;
+            const midY = (leaf.baseY + curTipY) * 0.5;
+
+            const w = leaf.width * grow;
+
+            const grad = ctx.createLinearGradient(leaf.baseX, leaf.baseY, curTipX, curTipY);
+            grad.addColorStop(0, '#3a5e3b');
+            grad.addColorStop(1, '#7ab077');
+
+            ctx.save();
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(leaf.baseX, leaf.baseY);
+            ctx.quadraticCurveTo(midX - w, midY, curTipX, curTipY);
+            ctx.quadraticCurveTo(midX + w, midY, leaf.baseX, leaf.baseY);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        /**
+         * Draws a variety of flowers: Tulip, Rose, Peony, and Daisy
+         */
+        function drawFlowerHead(type, x, y, angle, scale, bloomProgress, palette) {
+            if (bloomProgress <= 0.01) return;
+
+            const popScale = easeOutBack(Math.min(1, bloomProgress * 1.15)) * scale;
+            const openFactor = easeOutCubic(Math.max(0, Math.min(1, (bloomProgress - 0.12) / 0.88)));
+
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.scale(popScale, popScale);
+
+            if (openFactor > 0.3) {
+                ctx.shadowBlur = 14 * openFactor;
+                ctx.shadowColor = 'rgba(255, 195, 210, 0.35)';
+            }
+
+            if (type === 'tulip') {
+                const h = 42;
+                const w = 15 + openFactor * 7;
+
+                ctx.fillStyle = palette.inner;
+                ctx.beginPath();
+                ctx.moveTo(0, 2);
+                ctx.bezierCurveTo(-w * 0.85, -h * 0.35, -w * 0.65, -h * 0.98, 0, -h * 1.03);
+                ctx.bezierCurveTo(w * 0.65, -h * 0.98, w * 0.85, -h * 0.35, 0, 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.rotate(-0.08 - openFactor * 0.26);
+                ctx.fillStyle = palette.outer;
+                ctx.beginPath();
+                ctx.moveTo(0, 3);
+                ctx.bezierCurveTo(-w * 1.25, -h * 0.25, -w * 1.1, -h * 0.88, -w * 0.15, -h * 0.96);
+                ctx.bezierCurveTo(w * 0.25, -h * 0.65, w * 0.2, -h * 0.2, 0, 3);
+                ctx.fill();
+                ctx.restore();
+
+                ctx.save();
+                ctx.rotate(0.08 + openFactor * 0.26);
+                ctx.fillStyle = palette.outer;
+                ctx.beginPath();
+                ctx.moveTo(0, 3);
+                ctx.bezierCurveTo(w * 1.25, -h * 0.25, w * 1.1, -h * 0.88, w * 0.15, -h * 0.96);
+                ctx.bezierCurveTo(-w * 0.25, -h * 0.65, -w * 0.2, -h * 0.2, 0, 3);
+                ctx.fill();
+                ctx.restore();
+
+                const centerGrad = ctx.createLinearGradient(0, 4, 0, -h);
+                centerGrad.addColorStop(0, palette.outer);
+                centerGrad.addColorStop(0.65, palette.mid);
+                centerGrad.addColorStop(1, palette.rim);
+                ctx.fillStyle = centerGrad;
+                ctx.beginPath();
+                ctx.moveTo(0, 4);
+                ctx.bezierCurveTo(-w * 0.88, -h * 0.22, -w * 0.72, -h * 0.86, 0, -h * 0.98);
+                ctx.bezierCurveTo(w * 0.72, -h * 0.86, w * 0.88, -h * 0.22, 0, 4);
+                ctx.fill();
+            } else if (type === 'daisy') {
+                // Multi-petal daisy / cosmos with warm golden center
+                ctx.translate(0, -14);
+                const petalCount = 12;
+                const petalLen = 14 + openFactor * 12;
+                const petalWid = 4.5 + openFactor * 1.8;
+
+                for (let i = 0; i < petalCount; i++) {
+                    ctx.save();
+                    ctx.rotate((i * Math.PI * 2) / petalCount);
+                    ctx.fillStyle = i % 2 === 0 ? palette.mid : palette.rim;
+                    ctx.beginPath();
+                    ctx.ellipse(0, -petalLen * 0.55, petalWid, petalLen * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                ctx.fillStyle = palette.center;
+                ctx.beginPath();
+                ctx.arc(0, 0, 6.5 * (0.6 + openFactor * 0.4), 0, Math.PI * 2);
+                ctx.fill();
+            } else if (type === 'rose') {
+                // Layered spiral rose bloom
+                ctx.translate(0, -16);
+                const rings = [
+                    { count: 7, radius: 13 * openFactor + 5, color: palette.outer },
+                    { count: 6, radius: 10 * openFactor + 4, color: palette.mid },
+                    { count: 5, radius: 6.5 * openFactor + 3, color: palette.inner }
+                ];
+                rings.forEach((ring, rIdx) => {
+                    for (let i = 0; i < ring.count; i++) {
+                        ctx.save();
+                        ctx.rotate((i * Math.PI * 2) / ring.count + rIdx * 0.55);
+                        ctx.fillStyle = ring.color;
+                        ctx.beginPath();
+                        ctx.arc(0, -ring.radius * 0.45, ring.radius * 0.65, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                });
+                ctx.fillStyle = palette.rim;
+                ctx.beginPath();
+                ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+            } else {
+                // Lush ruffled peony blossom
+                ctx.translate(0, -16);
+                const outerCount = 10;
+                const rOut = 14 + openFactor * 10;
+                for (let i = 0; i < outerCount; i++) {
+                    ctx.save();
+                    ctx.rotate((i * Math.PI * 2) / outerCount);
+                    ctx.fillStyle = palette.outer;
+                    ctx.beginPath();
+                    ctx.ellipse(0, -rOut * 0.48, rOut * 0.42, rOut * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                const innerCount = 8;
+                const rIn = 10 + openFactor * 7;
+                for (let i = 0; i < innerCount; i++) {
+                    ctx.save();
+                    ctx.rotate((i * Math.PI * 2) / innerCount + 0.35);
+                    ctx.fillStyle = palette.mid;
+                    ctx.beginPath();
+                    ctx.ellipse(0, -rIn * 0.42, rIn * 0.38, rIn * 0.48, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                ctx.fillStyle = palette.center;
+                ctx.beginPath();
+                ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+        }
+
+        function renderFlowerGarden(now) {
+            const elapsed = (now - animationStartTime) / 1000;
+            ctx.clearRect(0, 0, width, height);
+
+            // Ambient Snowflakes, Glowing Fireflies & Drifting Petals
+            for (let p of ambientParticles) {
+                p.phase += 0.02;
+                p.x += p.vx + Math.sin(p.phase) * 0.35;
+                p.y += p.vy;
+                p.rot += p.vRot;
+
+                if (p.y > height + 15) { p.y = -15; p.x = Math.random() * width; }
+                if (p.y < -20 && p.type === 'firefly') p.y = height + 15;
+                if (p.x > width + 15) p.x = -15;
+                if (p.x < -15) p.x = width + 15;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                if (p.type === 'firefly') {
+                    const pulse = (Math.sin(p.phase * 1.7) + 1) * 0.5;
+                    ctx.shadowBlur = 12;
+                    ctx.shadowColor = 'rgba(255, 222, 138, 0.95)';
+                    ctx.fillStyle = `rgba(255, 236, 173, ${0.25 + pulse * 0.65})`;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (p.type === 'petal') {
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = `rgba(245, 142, 165, ${p.alpha})`;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillStyle = `rgba(255, 245, 248, ${p.alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            // Draw Leaves
+            for (let leaf of leaves) {
+                drawLeaf(leaf, elapsed);
+            }
+
+            // Draw Curved Stems & Mixed Blooming Flower Heads
+            for (let flower of flowers) {
+                const stemRaw = Math.max(0, Math.min(1, (elapsed - flower.stemDelay) / 1.45));
+                if (stemRaw <= 0) continue;
+
+                const stemGrow = easeOutCubic(stemRaw);
+                const swayAngle = Math.sin(elapsed * 1.35 + flower.swayPhase) * flower.swayAmp * stemGrow;
+                const swayOffsetX = Math.sin(elapsed * 1.35 + flower.swayPhase) * 14 * stemGrow;
+
+                const targetTipX = flower.tipX + swayOffsetX;
+                const targetTipY = flower.tipY;
+
+                const p0x = flower.baseX;
+                const p0y = flower.baseY;
+                const p1x = (flower.baseX + targetTipX) * 0.5 + flower.curveOffset;
+                const p1y = (flower.baseY + targetTipY) * 0.5;
+                const p2x = targetTipX;
+                const p2y = targetTipY;
+
+                const t = stemGrow;
+                const curX = (1 - t) * (1 - t) * p0x + 2 * (1 - t) * t * p1x + t * t * p2x;
+                const curY = (1 - t) * (1 - t) * p0y + 2 * (1 - t) * t * p1y + t * t * p2y;
+
+                const subCtrlX = p0x + (p1x - p0x) * t;
+                const subCtrlY = p0y + (p1y - p0y) * t;
+
+                const stemGrad = ctx.createLinearGradient(p0x, p0y, curX, curY);
+                stemGrad.addColorStop(0, '#446b45');
+                stemGrad.addColorStop(1, '#85bd82');
+
+                ctx.save();
+                ctx.strokeStyle = stemGrad;
+                ctx.lineWidth = 4.4 * flower.scale;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(p0x, p0y);
+                ctx.quadraticCurveTo(subCtrlX, subCtrlY, curX, curY);
+                ctx.stroke();
+                ctx.restore();
+
+                const dx = curX - subCtrlX;
+                const dy = curY - subCtrlY;
+                const stemAngle = Math.atan2(dy, dx) + Math.PI / 2 + swayAngle * 0.8;
+
+                const bloomRaw = Math.max(0, Math.min(1, (elapsed - flower.bloomDelay) / 1.35));
+                if (bloomRaw > 0) {
+                    if (bloomRaw > 0.55 && !flower.sparkleBurstTriggered) {
+                        flower.sparkleBurstTriggered = true;
+                        spawnBloomSparkles(curX, curY - 14 * flower.scale, flower.palette);
+                    }
+                    drawFlowerHead(flower.type, curX, curY, stemAngle, flower.scale, bloomRaw, flower.palette);
+                }
+            }
+
+            // Render Bloom Sparkle Bursts
+            for (let i = bloomSparkles.length - 1; i >= 0; i--) {
+                const s = bloomSparkles[i];
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vy += 0.012;
+                s.life -= s.decay;
+
+                if (s.life <= 0) {
+                    bloomSparkles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                if (s.isGold) {
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = 'rgba(255, 224, 130, 0.9)';
+                    ctx.fillStyle = `rgba(255, 240, 185, ${s.life})`;
+                } else {
+                    ctx.fillStyle = s.color;
+                    ctx.globalAlpha = s.life;
+                }
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            requestAnimationFrame(renderFlowerGarden);
+        }
+
+        /**
+         * =========================================================================
+         * 3. MULTI-STAGE TIMING, NOTE PAGE & RISING HEARTS FINALE
+         * =========================================================================
+         */
+        function startFullGardenSequence() {
+            clearTimeout(promptRevealTimer);
+            stopFinaleHearts();
+            document.body.classList.remove('finale-dark-bg');
+            canvas.style.opacity = '1';
+            animationStartTime = performance.now();
+
+            flowers.forEach(f => f.sparkleBurstTriggered = false);
+            bloomSparkles = [];
+
+            noteCardStage.classList.add('hidden');
+            noteCardStage.classList.remove('note-reveal-visible');
+            finaleStage.classList.add('hidden');
+
+            centerPromptStage.classList.remove('hidden', 'center-prompt-revealed', 'pointer-events-auto', 'opacity-0', 'scale-90');
+            centerPromptStage.classList.add('opacity-0', 'pointer-events-none');
+
+            // Smoothly fade in "Meri Madam ji 😖", "there is something for you", and the floating button after flowers bloom
+            promptRevealTimer = setTimeout(() => {
+                centerPromptStage.classList.remove('opacity-0', 'pointer-events-none');
+                centerPromptStage.classList.add('center-prompt-revealed', 'pointer-events-auto');
+            }, 5200);
+        }
+
+        function openNoteCard() {
+            const rect = openNoteBtn.getBoundingClientRect();
+            const cx = rect.width ? rect.left + rect.width / 2 : width / 2;
+            const cy = rect.height ? rect.top + rect.height / 2 : height / 2;
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    spawnTapSparkle(cx + (Math.random() - 0.5) * 90, cy + (Math.random() - 0.5) * 35);
+                }, i * 40);
+            }
+
+            centerPromptStage.classList.add('opacity-0', 'scale-90', 'pointer-events-none');
+
+            setTimeout(() => {
+                centerPromptStage.classList.add('hidden');
+                noteCardStage.classList.remove('hidden');
+                void noteCardStage.offsetWidth;
+                noteCardStage.classList.add('note-reveal-visible');
+
+                if (!isSharedReadOnly) {
+                    setTimeout(() => noteTextarea.focus(), 100);
+                }
+            }, 340);
+        }
+
+        function startFinaleHearts() {
+            stopFinaleHearts();
+            const HEART_EMOJIS = ['❤️', '💗', '💖', '💕', '💓', '🩷'];
+
+            const spawnOneHeart = () => {
+                const heart = document.createElement('span');
+                heart.className = 'finale-heart';
+                heart.textContent = HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)];
+                heart.style.left = `${Math.random() * 94 + 3}%`;
+                heart.style.fontSize = `${Math.floor(Math.random() * 18 + 16)}px`;
+                heart.style.setProperty('--dur', `${(Math.random() * 2.4 + 3.2).toFixed(2)}s`);
+                heart.style.setProperty('--driftX', `${(Math.random() - 0.5) * 110}px`);
+                heart.style.setProperty('--rotStart', `${(Math.random() - 0.5) * 30}deg`);
+                heart.style.setProperty('--rotEnd', `${(Math.random() - 0.5) * 60}deg`);
+                finaleHeartsLayer.appendChild(heart);
+                setTimeout(() => heart.remove(), 5800);
+            };
+
+            // Initial burst of rising hearts
+            for (let i = 0; i < 14; i++) {
+                setTimeout(spawnOneHeart, i * 110);
+            }
+            // Continuous gentle stream of rising hearts
+            finaleHeartsInterval = setInterval(spawnOneHeart, 340);
+        }
+
+        function stopFinaleHearts() {
+            clearInterval(finaleHeartsInterval);
+            finaleHeartsInterval = null;
+            finaleHeartsLayer.innerHTML = '';
+        }
+
+        function openFinaleStage() {
+            if (!isSharedReadOnly) {
+                noteText = noteTextarea.value;
+                syncUrlHash();
+            }
+
+            // Transition background to deep midnight black & softly dim border flowers
+            document.body.classList.add('finale-dark-bg');
+            canvas.style.transition = 'opacity 1s ease';
+            canvas.style.opacity = '0.28';
+
+            noteCardStage.classList.remove('note-reveal-visible');
+            setTimeout(() => {
+                noteCardStage.classList.add('hidden');
+                finaleStage.classList.remove('hidden');
+                startFinaleHearts();
+            }, 380);
+        }
+
+        function returnToNoteFromFinale() {
+            stopFinaleHearts();
+            document.body.classList.remove('finale-dark-bg');
+            canvas.style.opacity = '1';
+
+            finaleStage.classList.add('hidden');
+            noteCardStage.classList.remove('hidden');
+            void noteCardStage.offsetWidth;
+            noteCardStage.classList.add('note-reveal-visible');
+        }
+
+        // Interactive Tap Floating Sparkles
+        const TAP_ICONS = ['🌸', '✨', '💗', '🌷', '🤍', '💌'];
+        function spawnTapSparkle(x, y) {
+            const el = document.createElement('span');
+            el.className = 'tap-sparkle text-lg sm:text-xl';
+            el.textContent = TAP_ICONS[Math.floor(Math.random() * TAP_ICONS.length)];
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            el.style.setProperty('--dx', `${(Math.random() - 0.5) * 95}px`);
+            el.style.setProperty('--rot', `${(Math.random() - 0.5) * 70}deg`);
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1300);
+        }
+
+        // Event Listeners
+        openNoteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openNoteCard();
+        });
+
+        nextFinaleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openFinaleStage();
+        });
+
+        backToNoteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            returnToNoteFromFinale();
+        });
+
+        noteTextarea.addEventListener('input', () => {
+            noteText = noteTextarea.value;
+            syncUrlHash();
+        });
+
+        cornerModeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isSharedReadOnly) {
+                noteText = "";
+                isSharedReadOnly = false;
+                syncUrlHash();
+                updateNoteViewMode();
+                noteTextarea.focus();
+            }
+        });
+
+        copyShareLinkBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            noteText = noteTextarea.value;
+            const fullUrl = syncUrlHash();
+            shareUrlInput.value = fullUrl;
+
+            if (navigator.share) {
+                modalNativeShareBtn.classList.remove('hidden');
+            }
+            shareModal.classList.remove('hidden');
+            copyToClipboard(fullUrl);
+        });
+
+        closeShareModalBtn.addEventListener('click', () => shareModal.classList.add('hidden'));
+        shareModal.addEventListener('click', (e) => {
+            if (e.target === shareModal) shareModal.classList.add('hidden');
+        });
+
+        modalCopyBtn.addEventListener('click', () => {
+            copyToClipboard(shareUrlInput.value);
+        });
+
+        modalNativeShareBtn.addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: "Meri Madam ji 😖🌸",
+                        text: "there is something for you 🌸",
+                        url: shareUrlInput.value
+                    });
+                } catch (err) {
+                    // Cancelled
+                }
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(e.target.tagName)) return;
+            spawnTapSparkle(e.clientX, e.clientY);
+        });
+
+        function handleResize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            buildFlowerGarden();
+        }
+
+        window.addEventListener('resize', handleResize);
+
+        window.onload = function () {
+            handleResize();
+            initAmbientParticles();
+            initFromUrl();
+            requestAnimationFrame(renderFlowerGarden);
+            startFullGardenSequence();
+        };
+    </script>
+</body>
+</html>
